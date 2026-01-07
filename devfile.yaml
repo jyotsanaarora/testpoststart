@@ -1,0 +1,15 @@
+schemaVersion: 2.2.0
+metadata:
+  name: failure-test
+components:
+  - name: dev-container
+    container:
+      image: quay.io/devfile/universal-developer-image:latest
+commands:
+  - id: fail-command
+    exec:
+      component: dev-container
+      commandLine: "echo 'Starting...' && exit 1"  # This causes the failure
+events:
+  postStart:
+    - fail-command
